@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Make places.js - Clock It</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <main>
+    <h1>Make places.js</h1>
+    <noscript><p>Turn on JavaScript to use this page.</p></noscript>
+    <p>Choose the four GeoNames files. Unzip cities500.zip first.</p>
+
+    <form id="converter" class="converter">
+      <p><label for="cities-file">cities500.txt</label>
+        <input type="file" id="cities-file" accept=".txt" required></p>
+      <p><label for="countries-file">countryInfo.txt</label>
+        <input type="file" id="countries-file" accept=".txt" required></p>
+      <p><label for="regions-file">admin1CodesASCII.txt</label>
+        <input type="file" id="regions-file" accept=".txt" required></p>
+      <p><label for="zones-file">timeZones.txt</label>
+        <input type="file" id="zones-file" accept=".txt" required></p>
+      <button type="submit" class="primary-button">Make places.js</button>
+    </form>
+
+    <p id="status" role="status"></p>
+    <p><a id="download" download="places.js" hidden>Download places.js</a></p>
+    <pre id="report" class="report"></pre>
+  </main>
+  <script src="make-places.js"></script>
+</body>
+</html>

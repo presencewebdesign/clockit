@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Clock It</title>
+  <meta name="description" content="See the time and date anywhere in the world.">
+  <meta property="og:title" content="Clock It">
+  <meta property="og:description" content="See the time and date anywhere in the world.">
+  <meta property="og:type" content="website">
+  <!-- Change to the full web address once it's known -->
+  <meta property="og:image" content="icons/link-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Clock It: a white clock on a blue square, with the words The time and date anywhere in the world">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest" crossorigin="use-credentials">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header class="app-header">
+      <h1>
+        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" rx="14" fill="#0B5CAD"/>
+          <circle cx="32" cy="32" r="24" fill="#FFFFFF"/>
+          <path d="M32 16V32H43" fill="none" stroke="#0B5CAD" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Clock It
+      </h1>
+    </header>
+    <noscript><p>Turn on JavaScript to see the time.</p></noscript>
+
+    <div id="app" class="app" hidden>
+      <div class="clock-column">
+        <section class="clock sky-card" aria-labelledby="place-name">
+          <p class="period">
+            <svg class="icon-early-morning" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6 16a6 6 0 0 1 12 0z" fill="currentColor"/>
+              <path d="M2 19.5h20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <svg class="icon-daytime" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4.5" fill="currentColor"/>
+              <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <svg class="icon-evening" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M7 19a5 5 0 0 1 10 0z" fill="currentColor"/>
+              <path d="M2 20h20M12 3v7.5M8.5 7.5 12 11l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg class="icon-night" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M17 17.5A8 8 0 1 1 7.5 6a7 7 0 0 0 9.5 11.500z" fill="currentColor"/>
+              <path d="M14 2l.7 1.800 1.800.7-1.800.7L14 7l-.7-1.800-1.800-.7 1.800-.7zM20 6l.6 1.400 1.400.6-1.400.6L20 10l-.6-1.400L18 8l1.400-.6zM16 10l.5 1.300 1.300.5-1.300.5L16 13.600l-.5-1.300-1.300-.5 1.300-.5z" fill="currentColor"/>
+            </svg>
+            <span id="period-words"></span>
+          </p>
+          <h2 id="place-name" class="place-name"></h2>
+          <p id="place-country" class="place-country"></p>
+          <p class="time"><time id="time"><span id="time-main"></span><span id="time-seconds" class="seconds"></span></time></p>
+          <p id="day" class="day"></p>
+          <p id="date" class="date"></p>
+          <p id="difference" class="difference"></p>
+          <button type="button" id="change-place" class="change-place">Change place</button>
+        </section>
+
+        <div id="zone-notice" class="zone-notice" hidden>
+          <p><strong>We couldn't tell what time zone you're in</strong></p>
+          <p>You can still see the time anywhere. We'll compare it with UK time for now.</p>
+        </div>
+      </div>
+
+      <section id="search" class="search" aria-labelledby="search-heading">
+        <div class="search-top">
+          <div class="search-header">
+            <h2 id="search-heading">Choose a place</h2>
+            <button type="button" id="close-search" class="primary-button close-search">Close</button>
+          </div>
+          <label for="search-input" class="visually-hidden">Search for a city or country</label>
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input type="search" id="search-input" placeholder="Search for a city or country" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <div id="search-message" class="search-message" role="status"></div>
+        <div id="country-view" class="country-view" hidden>
+          <button type="button" id="all-countries" class="back-button">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Back to all countries
+          </button>
+          <h3 id="country-heading" tabindex="-1" aria-describedby="country-note"></h3>
+          <p id="country-note"></p>
+          <p id="country-time" class="country-time"></p>
+        </div>
+        <ul id="place-list" class="place-list" role="list"></ul>
+      </section>
+    </div>
+
+    <p id="announcement" class="visually-hidden" role="status"></p>
+
+    <footer class="credit">
+      <p>Place data adapted from <a href="https://www.geonames.org/">GeoNames</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    </footer>
+  </main>
+  <script src="places.js"></script>
+  <script src="time.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/places-model.js"></script>
+  <script src="js/clock-view.js"></script>
+  <script src="js/place-picker.js"></script>
+  <script src="js/ticker.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

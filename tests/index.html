@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Time tests - Clock It</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <main class="tests">
+    <h1>Time tests</h1>
+    <noscript><p>Turn on JavaScript to run the tests.</p></noscript>
+
+    <h2>Results</h2>
+    <p id="summary" role="status">The tests haven't run.</p>
+    <ul id="failures"></ul>
+
+    <h2>Compare with a trusted time source</h2>
+    <p>Check these against a site such as <a href="https://www.timeanddate.com/worldclock/">timeanddate.com</a>. They use this device's clock, so set it to update automatically.</p>
+    <table class="comparison">
+      <caption>Current time in each place</caption>
+      <thead>
+        <tr>
+          <th scope="col">Place</th>
+          <th scope="col">Time</th>
+          <th scope="col">Day and date</th>
+        </tr>
+      </thead>
+      <tbody id="comparison-rows"></tbody>
+    </table>
+  </main>
+  <script src="../time.js"></script>
+  <script src="tests.js"></script>
+</body>
+</html>

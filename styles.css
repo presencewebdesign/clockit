@@ -1,0 +1,715 @@
+:root {
+  color-scheme: light dark;
+  --background: #F7F8FA;
+  --surface: #FFFFFF;
+  --text: #14181F;
+  --muted: #4A5361;
+  --accent: #0B5CAD;
+  --on-accent: #FFFFFF;
+  --border: #5F6775;
+  --line: #DDE2EA;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --radius-card: 1.5rem;
+  --radius-control: 0.75rem;
+  --radius-pill: 999px;
+  --shadow: 0 12px 32px rgba(11,21,51,0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #10141A;
+    --surface: #1A2029;
+    --text: #F2F4F8;
+    --muted: #B3BCC9;
+    --accent: #8CC2FF;
+    --on-accent: #10141A;
+    --border: #8B95A5;
+    --line: #2C3441;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: var(--space-3);
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+main {
+  max-width: 32rem;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  color: var(--accent);
+  font-size: 1.25rem;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+h3 {
+  margin: 1rem 0 0;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+a {
+  color: var(--accent);
+}
+
+button,
+input {
+  min-height: 3rem;
+  border-radius: 0.5rem;
+  font: inherit;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+a:focus-visible,
+h3:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+.primary-button {
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: bold;
+}
+
+.app-header h1 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  text-align: left;
+}
+
+.app-header svg {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+}
+
+.sky-card {
+  min-width: 0;
+  /* The side padding shrinks on very narrow screens with large text, so the time still fits */
+  padding: var(--space-4) min(var(--space-4), 8vw);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  color: #FFFFFF;
+}
+
+.sky-card[data-period="early-morning"] {
+  background: linear-gradient(to bottom, #4B3576, #A3455F);
+}
+
+.sky-card[data-period="daytime"] {
+  background: linear-gradient(to bottom, #084A8C, #0A6FA8);
+}
+
+.sky-card[data-period="evening"] {
+  background: linear-gradient(to bottom, #3A2466, #9A3F2C);
+}
+
+.sky-card[data-period="night"] {
+  background: linear-gradient(to bottom, #0B1533, #27366B);
+}
+
+.period {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  font-size: 0.9375rem;
+  font-weight: bold;
+}
+
+.period svg {
+  display: none;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.sky-card[data-period="early-morning"] .icon-early-morning,
+.sky-card[data-period="daytime"] .icon-daytime,
+.sky-card[data-period="evening"] .icon-evening,
+.sky-card[data-period="night"] .icon-night {
+  display: block;
+}
+
+.place-name {
+  font-size: 1.875rem;
+  font-weight: bold;
+}
+
+.place-country {
+  margin: var(--space-1) 0 0;
+  font-size: 1.0625rem;
+}
+
+.time {
+  margin: var(--space-4) 0;
+  font-size: min(15vw, 4.5rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.seconds {
+  font-size: 0.5em;
+  opacity: 0.85;
+}
+
+.day {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: bold;
+}
+
+.date {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.difference {
+  display: inline-block;
+  margin: var(--space-4) 0 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: rgba(0,0,0,0.28);
+  font-weight: bold;
+}
+
+.change-place {
+  display: block;
+  width: 100%;
+  margin-top: var(--space-4);
+  border: 2px solid transparent;
+  border-radius: var(--radius-control);
+  background: #FFFFFF;
+  color: #14181F;
+  font-weight: bold;
+}
+
+.change-place:hover {
+  background: #E6EEF8;
+}
+
+.change-place:active {
+  transform: scale(0.98);
+}
+
+.change-place:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+.zone-notice {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.zone-notice p {
+  margin: 0;
+}
+
+.search {
+  display: none;
+  container-type: inline-size;
+  background: var(--surface);
+  text-align: left;
+}
+
+.searching .clock-column {
+  display: none;
+}
+
+.searching .search {
+  display: block;
+  min-height: 80vh;
+}
+
+.search-top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: var(--space-3) 0 var(--space-2);
+  background: var(--surface);
+}
+
+.search-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.close-search {
+  border-radius: var(--radius-control);
+}
+
+.close-search:hover {
+  filter: brightness(1.12);
+}
+
+.close-search:active {
+  transform: scale(0.98);
+}
+
+input {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--border);
+  background: var(--background);
+  color: var(--text);
+}
+
+.search-field {
+  position: relative;
+}
+
+.search-field svg {
+  position: absolute;
+  top: 50%;
+  left: var(--space-3);
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.search input {
+  height: 3.25rem;
+  margin: 0;
+  padding-left: 2.75rem;
+  border-radius: var(--radius-control);
+}
+
+.search input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.search input:hover {
+  border-color: var(--accent);
+}
+
+.search input:focus-visible {
+  outline-color: var(--accent);
+}
+
+.search-message {
+  margin: var(--space-2) 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.search-message:empty {
+  margin: 0;
+}
+
+.search-message p {
+  margin: 0;
+}
+
+.search-message p + p {
+  margin-top: 0.5rem;
+}
+
+.search-message:has(p) {
+  padding: var(--space-5) var(--space-3);
+  text-align: center;
+}
+
+.search-message strong {
+  font-size: 1.25rem;
+}
+
+.country-view {
+  margin: var(--space-2) 0 var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--background);
+}
+
+.country-view p {
+  margin: 0.25rem 0 0;
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2) var(--space-2) 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-weight: bold;
+  text-align: left;
+}
+
+.back-button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.back-button:active {
+  background: var(--line);
+}
+
+.back-button svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.country-view .country-time {
+  margin-top: 0.5rem;
+  color: var(--accent);
+  font-size: 1.5rem;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.place-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.place-list li + li {
+  border-top: 1px solid var(--line);
+}
+
+/* Columns are the text, the tick, the time and the arrow */
+.place-list button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  align-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.75rem 0.5rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  scroll-margin-top: 10rem;
+}
+
+.place-list button:hover {
+  background: var(--background);
+}
+
+.place-list button:active {
+  background: var(--line);
+}
+
+.place-list button:focus-visible {
+  outline-offset: -3px;
+}
+
+.place-list button[aria-current] {
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+/* The arrow and tick are drawn with borders, so screen readers don't read them */
+.place-list button[data-code]::after,
+.place-list button[aria-current]::after {
+  content: '';
+  grid-row: 1 / span 2;
+  border-style: solid;
+  transform: rotate(45deg);
+}
+
+.place-list button[data-code]::after {
+  grid-column: 4;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: 0 0.125rem 0 0.75rem;
+  border-width: 2px 2px 0 0;
+  border-color: var(--muted);
+}
+
+.place-list button[aria-current]::after {
+  grid-column: 2;
+  width: 0.5rem;
+  height: 0.875rem;
+  margin-left: var(--space-3);
+  border-width: 0 3px 3px 0;
+  border-color: var(--accent);
+}
+
+.list-name,
+.list-detail {
+  grid-column: 1;
+  overflow-wrap: normal;
+}
+
+.list-name {
+  grid-row: 1;
+  font-weight: bold;
+}
+
+.list-detail {
+  grid-row: 2;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.list-time {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  margin-left: var(--space-3);
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.credit {
+  margin-top: 2rem;
+  font-size: 1rem;
+}
+
+.converter {
+  text-align: left;
+}
+
+.report {
+  font: inherit;
+  text-align: left;
+  white-space: pre-wrap;
+}
+
+.icon-previews figure {
+  margin: 2rem 0;
+}
+
+.icon-previews canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+.tests {
+  text-align: left;
+}
+
+.comparison {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.comparison th,
+.comparison td {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: normal;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Placeholders can't wrap, so the label shows instead when the hint won't fit */
+@container (max-width: 17.5rem) {
+  .search label {
+    display: block;
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  .search input::placeholder {
+    color: transparent;
+  }
+
+  /* Large text makes the header tall, so only the search box stays in view */
+  .search-top {
+    display: contents;
+  }
+
+  .search-header {
+    margin-bottom: var(--space-2);
+    padding-top: var(--space-3);
+  }
+
+  .search-field {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: var(--space-2) 0;
+    background: var(--surface);
+  }
+
+  .place-list button,
+  .back-button {
+    scroll-margin-top: 5rem;
+  }
+
+  /* Leaves room for Back to all countries above the focused heading */
+  #country-heading {
+    scroll-margin-top: 10rem;
+  }
+}
+
+@media (max-width: 47.98rem) {
+  body.searching {
+    background: var(--surface);
+  }
+}
+
+@media (min-width: 48rem) {
+  main {
+    max-width: 68rem;
+  }
+
+  .app:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    align-items: start;
+    gap: var(--space-5);
+  }
+
+  .clock-column,
+  .searching .clock-column {
+    display: block;
+    position: sticky;
+    top: var(--space-4);
+  }
+
+  .sky-card {
+    container-type: inline-size;
+    padding: 2.5rem;
+  }
+
+  .search,
+  .searching .search {
+    display: block;
+    position: sticky;
+    top: var(--space-4);
+    height: calc(100vh - 2 * var(--space-4));
+    min-height: 0;
+    overflow-y: auto;
+    /* The top padding is on the sticky header, so rows can't show above it */
+    padding: 0 var(--space-3) var(--space-3);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
+  }
+
+  .time {
+    font-size: min(8vw, 7rem, 24cqi);
+  }
+
+  .change-place,
+  .close-search,
+  .country-view .country-time {
+    display: none;
+  }
+}
+
+/* Lets the heading scroll away on short screens, so only the search box stays in view */
+@media (max-height: 30rem) {
+  .search-top {
+    display: contents;
+  }
+
+  .search-header {
+    margin-bottom: 0;
+    padding-top: var(--space-3);
+  }
+
+  .search-field {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: var(--space-2) 0;
+    background: var(--surface);
+  }
+
+  .place-list button {
+    scroll-margin-top: 5rem;
+  }
+}
+
+/* Leaves room for results above an on-screen keyboard */
+@media (max-width: 47.98rem) and (max-height: 30rem) {
+  .searching {
+    padding-top: 0.5rem;
+  }
+
+  .searching h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .searching .search-header {
+    padding-top: 0;
+  }
+
+  .searching .search-message {
+    margin: 0.5rem 0;
+  }
+
+  .searching .search-message:empty {
+    margin: 0;
+  }
+}
