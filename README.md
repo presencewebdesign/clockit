@@ -16,12 +16,13 @@ React and Vue aren't used because the app has no build step and loads nothing fr
 - `time.js` formats times and dates and works out the difference between time zones.
 - `js/store.js` keeps the app's state and tells the other parts when it changes.
 - `js/places-model.js` prepares the countries and cities and searches them.
+- `js/country-catalog.js` holds the directory of ISO countries and territories, with approximate points for the globe only.
 - `js/clock-view.js` draws the clock, the difference line and the unknown time zone notice.
 - `js/place-picker.js` draws the search box, country view and list of places, and responds to choices.
 - `js/ticker.js` updates the time every second and straight away when the page is shown again.
 - `app.js` creates the store, starts the parts and shows the app.
 - `tests/index.html` is the page that shows the test results and a table of times to compare.
-- `tests/tests.js` checks the calculations in `time.js`.
+- `tests/tests.js` checks the calculations in `time.js` and the directory in `js/country-catalog.js`.
 - `tools/make-places.html` is the page for choosing the GeoNames files and downloading a new `places.js`.
 - `tools/make-places.js` turns the GeoNames files into the list of places.
 - `tools/make-icons.html` is the page for downloading the icons and link preview image.

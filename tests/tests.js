@@ -154,12 +154,54 @@ function testDateLine() {
   checkDifference('Pacific/Pago_Pago', LONDON, '2026-01-01T10:59:59Z', 'Yesterday · 11 hours behind you');
 }
 
+function testCountryCatalog() {
+  const getCountries = () => ClockIt.countryCatalog.countries;
+  const isWithin = (value, limit) => Number.isFinite(value) && Math.abs(value) <= limit;
+
+  check('Number of countries and territories', () => getCountries().length, 249);
+  check('Number of distinct country codes', () => new Set(getCountries().map(({ code }) => code)).size, 249);
+  check(
+    'Country codes that are not two capital letters',
+    () => getCountries().filter(({ code }) => !/^[A-Z]{2}$/.test(code)).map(({ code }) => code),
+    []
+  );
+  check(
+    'Countries without a name',
+    () => getCountries().filter(({ name }) => !name?.trim()).map(({ code }) => code),
+    []
+  );
+  check(
+    'Countries with a latitude out of range',
+    () => getCountries().filter(({ latitude }) => !isWithin(latitude, 90)).map(({ code }) => code),
+    []
+  );
+  check(
+    'Countries with a longitude out of range',
+    () => getCountries().filter(({ longitude }) => !isWithin(longitude, 180)).map(({ code }) => code),
+    []
+  );
+  check(
+    'Countries out of alphabetical order',
+    () => getCountries()
+      .filter(({ name }, index, all) => index > 0 && all[index - 1].name.localeCompare(name, 'en-GB') > 0)
+      .map(({ code }) => code),
+    []
+  );
+  // places.js has cities for GB but not for BV or HM
+  check(
+    'Countries with and without cities that are missing',
+    () => ['BV', 'HM', 'GB'].filter((code) => !getCountries().some((country) => country.code === code)),
+    []
+  );
+}
+
 function runTests() {
   testClockChanges();
   testDifferences();
   testZonesWithoutClockChanges();
   testPartHourZones();
   testDateLine();
+  testCountryCatalog();
   summary.textContent = `${total - failed} of ${total} tests passed, ${failed} failed.`;
 }
 
