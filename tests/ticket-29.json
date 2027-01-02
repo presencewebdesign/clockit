@@ -1,0 +1,25 @@
+{
+  "tests": [
+    {
+      "check": "The clock immediately changes to the country's largest city: New York City, Sydney or Shanghai, respectively.",
+      "steps": [
+        { "do": "click", "role": "button", "name": "Change place" },
+        { "do": "type", "role": "searchbox", "name": "Search for a city or country", "text": "United States" },
+        { "do": "resize", "width": 900, "height": 700 },
+        { "do": "press", "key": "Enter" },
+        { "do": "see", "role": "heading", "name": "New York City" },
+        { "do": "see", "role": "heading", "name": "United States" },
+        { "do": "click", "role": "searchbox", "name": "Search for a city or country" },
+        { "do": "type", "role": "searchbox", "name": "Search for a city or country", "text": "Australia" },
+        { "do": "press", "key": "Enter" },
+        { "do": "see", "role": "heading", "name": "Sydney" },
+        { "do": "see", "role": "heading", "name": "Australia" },
+        { "do": "click", "role": "searchbox", "name": "Search for a city or country" },
+        { "do": "type", "role": "searchbox", "name": "Search for a city or country", "text": "China" },
+        { "do": "press", "key": "Enter" },
+        { "do": "see", "role": "heading", "name": "Shanghai" },
+        { "do": "see", "role": "heading", "name": "China" }
+      ]
+    }
+  ]
+}
